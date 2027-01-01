@@ -41,13 +41,14 @@ def _post(url, headers, body):
     req = urllib.request.Request(url, json.dumps(body).encode(),
                                  {"Content-Type": "application/json", **headers}, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=int(os.getenv("MODEL_TIMEOUT", "60"))) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")[:600]
         raise ProviderError(f"The model API returned HTTP {e.code}: {detail}", e.code, e.code in (404, 429, 500, 503))
     except (urllib.error.URLError, TimeoutError) as e:
-        raise ProviderError(f"Could not reach the model API: {e}")
+        # a slow or unreachable model counts as unavailable, so the next one is tried
+        raise ProviderError(f"No answer from the model API: {e}", 504, True)
     except ValueError:
         raise ProviderError("The model API did not return JSON. Check the base URL.")
 
@@ -61,13 +62,19 @@ def complete(settings, prompt, image=None):
     if not names:
         raise ProviderError("Set MODEL in the server's .env file.")
     ready = [m for m in names if _cooling.get(m, 0) <= time.time()]
-    last = None
+    last, start = None, time.time()
     for name in ready:
+        if last and time.time() - start > 100:      # do not walk the whole list while the user waits
+            break
+        began = time.time()
         try:
+            print(f"model {name}: request sent", flush=True)
             text = _call({**settings, "model": name}, prompt, image)
+            print(f"model {name}: answered in {time.time() - began:.1f}s", flush=True)
             settings.setdefault("used", []).append(name)
             return text
         except ProviderError as e:
+            print(f"model {name}: failed after {time.time() - began:.1f}s (status {e.status})", flush=True)
             if not e.quota:
                 raise
             daily = re.search(r"per ?day|PerDay|daily", str(e), re.I)

@@ -19,7 +19,17 @@ async function connect() {
 }
 
 async function api(path, body) {
-  const r = await fetch(BASE + path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Access-Code': $('code')?.value || ''}, body: JSON.stringify(body)});
+  const status = $('status'), label = status?.textContent || '', began = Date.now();
+  const timer = setInterval(() => { if (status) status.textContent = `${label} ${Math.round((Date.now() - began) / 1000)}s`; }, 1000);
+  let r;
+  try {
+    r = await fetch(BASE + path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Access-Code': $('code')?.value || ''}, body: JSON.stringify(body), signal: AbortSignal.timeout(180000)});
+  } catch (e) {
+    throw new Error(e.name === 'TimeoutError' ? 'No reply after 3 minutes. Check the Render logs, then try again.' : 'Could not reach the server. Wait a minute and try again.');
+  } finally {
+    clearInterval(timer);
+    if (status) status.textContent = label;
+  }
   const d = await r.json().catch(() => ({error: `Server returned ${r.status}`}));
   if (!r.ok) throw Object.assign(new Error(d.error || r.status), {quota: d.quota});
   return d;
