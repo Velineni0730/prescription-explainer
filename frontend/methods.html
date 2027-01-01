@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The three methods</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>The three methods</h1><p>Research prototype, not medical advice.</p><nav><a href="index.html">Single prescription</a><a href="batch.html">Batch testing</a><a href="methods.html">The three methods</a></nav></header><main>
+<section class="card"><p>All three methods use <b>the same pre-trained model from the provider</b>. No model was trained or fine-tuned in this project. What differs is what the model is told and what happens to its answer.</p>
+<div id="flow"></div></section>
+<section class="card"><h2>Method 1: S-LLM (structured prompting)</h2><p>The model is asked to return the prescription in a fixed JSON layout. This is the baseline.</p></section>
+<section class="card"><h2>Method 2: Bilingual prompting</h2><p>Method 1, plus instructions about mixed languages and local shorthand such as 1+0+1, and a rule to keep drug names, numbers and warnings unchanged.</p></section>
+<section class="card"><h2>Method 3: Domain-specific with external verification</h2><p>Method 2, plus:</p><ul>
+<li><b>Drug references</b> for names found in the text are added to the prompt (a simple lookup, a small form of retrieval).</li>
+<li><b>Grounding check:</b> values that do not appear in the text are removed, and unsupported medicines are withheld.</li>
+<li><b>Rule checks:</b> duplicate ingredient, two benzodiazepines, adult daily limit, child or unknown age.</li></ul>
+<p class="note">The checks are ordinary program code, not AI. The drug list is small, hand-written and not yet reviewed by a pharmacist.</p></section>
+<section class="card"><h2>How they are compared</h2><ul>
+<li>A person types the correct answers for each prescription.</li>
+<li>Precision, recall and F1 are counted over name, strength, dose, frequency and duration.</li>
+<li>Exact match: the whole prescription is right. Hallucinated medicines: names not on the prescription.</li>
+<li>Each prescription is run on one model for all three methods.</li></ul></section>
+<section class="card"><h2>Exact prompts used</h2><div id="prompts" class="note">Loading from the server…</div></section></main>
+<script src="config.js"></script><script src="common.js"></script><script>
+$('flow').innerHTML = table(['Step','Method 1','Method 2','Method 3'], [['Image to text (OCR)','Gemini','Gemini','Gemini'],['Fixed JSON layout','Yes','Yes','Yes'],['Mixed-language instructions','No','Yes','Yes'],['Drug references','No','No','Yes'],['Checks by code','No','No','Yes'],['Dose counting by code','Yes','Yes','Yes']]);
+connect().then(c => { if (c) $('prompts').innerHTML = Object.entries(c.prompts).map(([k, v]) => `<details><summary>${esc(c.modes[k] || 'Reading the image')}</summary><pre>${esc(v)}</pre></details>`).join(''); });
+</script></body></html>

@@ -1,0 +1,359 @@
+{
+ "paracetamol": {
+  "drug_class": "pain and fever reliever",
+  "use": "fever, headache, body pain",
+  "caution": "Do not take two products that both contain it; risk of liver damage.",
+  "max_mg_day": 4000,
+  "aliases": [
+   "acetaminophen",
+   "dolo",
+   "crocin",
+   "calpol",
+   "napa",
+   "tylenol",
+   "pcm"
+  ]
+ },
+ "ibuprofen": {
+  "drug_class": "anti-inflammatory painkiller (NSAID)",
+  "use": "pain, swelling, fever",
+  "caution": "Take with food. Caution with ulcer, kidney disease, pregnancy.",
+  "max_mg_day": 3200,
+  "aliases": [
+   "brufen",
+   "advil",
+   "ibugesic"
+  ]
+ },
+ "diclofenac": {
+  "drug_class": "anti-inflammatory painkiller (NSAID)",
+  "use": "joint, muscle and post-injury pain",
+  "caution": "Take with food. Caution with ulcer, heart or kidney disease.",
+  "max_mg_day": 150,
+  "aliases": [
+   "voveran",
+   "voltaren",
+   "clofenac"
+  ]
+ },
+ "aceclofenac": {
+  "drug_class": "anti-inflammatory painkiller (NSAID)",
+  "use": "joint and back pain",
+  "caution": "Take with food. Caution with ulcer or kidney disease.",
+  "max_mg_day": 200,
+  "aliases": [
+   "zerodol",
+   "hifenac"
+  ]
+ },
+ "amoxicillin": {
+  "drug_class": "penicillin antibiotic",
+  "use": "bacterial infections of throat, ear, chest",
+  "caution": "Do not take if allergic to penicillin. Finish the course.",
+  "max_mg_day": 4000,
+  "aliases": [
+   "amoxycillin",
+   "mox",
+   "novamox",
+   "moxacil"
+  ]
+ },
+ "amoxicillin + clavulanic acid": {
+  "drug_class": "penicillin antibiotic combination",
+  "use": "bacterial infections",
+  "caution": "Do not take if allergic to penicillin. Finish the course.",
+  "max_mg_day": null,
+  "aliases": [
+   "augmentin",
+   "moxclav",
+   "clavam"
+  ]
+ },
+ "azithromycin": {
+  "drug_class": "macrolide antibiotic",
+  "use": "throat, chest and other bacterial infections",
+  "caution": "Finish the course. Tell the doctor about heart rhythm problems.",
+  "max_mg_day": 500,
+  "aliases": [
+   "azithral",
+   "zithromax",
+   "zimax",
+   "azee"
+  ]
+ },
+ "ciprofloxacin": {
+  "drug_class": "fluoroquinolone antibiotic",
+  "use": "urine and gut infections",
+  "caution": "Tendon and nerve side effects are possible. Finish the course.",
+  "max_mg_day": 1500,
+  "aliases": [
+   "ciplox",
+   "cifran"
+  ]
+ },
+ "metronidazole": {
+  "drug_class": "antibiotic / antiprotozoal",
+  "use": "gut, dental and other anaerobic infections",
+  "caution": "No alcohol during the course.",
+  "max_mg_day": 4000,
+  "aliases": [
+   "flagyl",
+   "metrogyl",
+   "filmet"
+  ]
+ },
+ "pantoprazole": {
+  "drug_class": "acid reducer (PPI)",
+  "use": "acidity, reflux, stomach protection",
+  "caution": "Usually taken before food.",
+  "max_mg_day": 80,
+  "aliases": [
+   "pan",
+   "pantocid",
+   "pantop"
+  ]
+ },
+ "omeprazole": {
+  "drug_class": "acid reducer (PPI)",
+  "use": "acidity, reflux, ulcer",
+  "caution": "Usually taken before food.",
+  "max_mg_day": 40,
+  "aliases": [
+   "omez",
+   "seclo",
+   "losectil"
+  ]
+ },
+ "esomeprazole": {
+  "drug_class": "acid reducer (PPI)",
+  "use": "acidity, reflux",
+  "caution": "Usually taken before food.",
+  "max_mg_day": 80,
+  "aliases": [
+   "nexium",
+   "sergel",
+   "maxpro"
+  ]
+ },
+ "domperidone": {
+  "drug_class": "anti-nausea medicine",
+  "use": "nausea, vomiting, fullness",
+  "caution": "Caution with heart rhythm problems.",
+  "max_mg_day": 30,
+  "aliases": [
+   "domstal"
+  ]
+ },
+ "ondansetron": {
+  "drug_class": "anti-vomiting medicine",
+  "use": "nausea and vomiting",
+  "caution": "Can cause constipation; caution with heart rhythm problems.",
+  "max_mg_day": 24,
+  "aliases": [
+   "emeset",
+   "ondem"
+  ]
+ },
+ "cetirizine": {
+  "drug_class": "antihistamine",
+  "use": "allergy, sneezing, itching",
+  "caution": "May cause sleepiness.",
+  "max_mg_day": 10,
+  "aliases": [
+   "cetzine",
+   "okacet",
+   "alatrol",
+   "zyrtec"
+  ]
+ },
+ "levocetirizine": {
+  "drug_class": "antihistamine",
+  "use": "allergy, runny nose, itching",
+  "caution": "May cause sleepiness.",
+  "max_mg_day": 5,
+  "aliases": [
+   "levocet",
+   "xyzal"
+  ]
+ },
+ "montelukast": {
+  "drug_class": "leukotriene blocker",
+  "use": "asthma prevention, allergic rhinitis",
+  "caution": "Report mood or sleep changes promptly.",
+  "max_mg_day": 10,
+  "aliases": [
+   "montair",
+   "monas",
+   "singulair"
+  ]
+ },
+ "montelukast + levocetirizine": {
+  "drug_class": "allergy combination",
+  "use": "allergic rhinitis",
+  "caution": "May cause sleepiness. Report mood changes.",
+  "max_mg_day": null,
+  "aliases": [
+   "montair lc",
+   "montek lc"
+  ]
+ },
+ "metformin": {
+  "drug_class": "diabetes medicine",
+  "use": "type 2 diabetes",
+  "caution": "Take with food.",
+  "max_mg_day": 2550,
+  "aliases": [
+   "glycomet",
+   "glucophage",
+   "comet"
+  ]
+ },
+ "amlodipine": {
+  "drug_class": "blood pressure medicine",
+  "use": "high blood pressure, angina",
+  "caution": "May cause ankle swelling.",
+  "max_mg_day": 10,
+  "aliases": [
+   "amlong",
+   "amlokind",
+   "norvasc"
+  ]
+ },
+ "telmisartan": {
+  "drug_class": "blood pressure medicine (ARB)",
+  "use": "high blood pressure",
+  "caution": "Not for use in pregnancy.",
+  "max_mg_day": 80,
+  "aliases": [
+   "telma",
+   "telmikind"
+  ]
+ },
+ "losartan": {
+  "drug_class": "blood pressure medicine (ARB)",
+  "use": "high blood pressure",
+  "caution": "Not for use in pregnancy.",
+  "max_mg_day": 100,
+  "aliases": [
+   "losar",
+   "cozaar"
+  ]
+ },
+ "atorvastatin": {
+  "drug_class": "cholesterol medicine (statin)",
+  "use": "high cholesterol, heart protection",
+  "caution": "Report unexplained muscle pain.",
+  "max_mg_day": 80,
+  "aliases": [
+   "atorva",
+   "lipitor",
+   "storvas"
+  ]
+ },
+ "rosuvastatin": {
+  "drug_class": "cholesterol medicine (statin)",
+  "use": "high cholesterol, heart protection",
+  "caution": "Report unexplained muscle pain.",
+  "max_mg_day": 40,
+  "aliases": [
+   "rosuvas",
+   "crestor"
+  ]
+ },
+ "aspirin": {
+  "drug_class": "antiplatelet / painkiller",
+  "use": "heart and stroke prevention at low dose",
+  "caution": "Bleeding risk; not for children.",
+  "max_mg_day": 4000,
+  "aliases": [
+   "ecosprin",
+   "disprin"
+  ]
+ },
+ "tramadol + paracetamol": {
+  "drug_class": "opioid combination painkiller",
+  "use": "moderate to severe pain",
+  "caution": "Drowsiness and dependence risk. Contains paracetamol.",
+  "max_mg_day": null,
+  "aliases": [
+   "ultracet"
+  ]
+ },
+ "ibuprofen + paracetamol": {
+  "drug_class": "painkiller combination",
+  "use": "pain and fever",
+  "caution": "Take with food. Contains paracetamol.",
+  "max_mg_day": null,
+  "aliases": [
+   "combiflam"
+  ]
+ },
+ "levothyroxine": {
+  "drug_class": "thyroid hormone",
+  "use": "underactive thyroid",
+  "caution": "Take on an empty stomach.",
+  "max_mg_day": null,
+  "aliases": [
+   "thyronorm",
+   "eltroxin",
+   "thyrox"
+  ]
+ },
+ "calcium + vitamin d3": {
+  "drug_class": "supplement",
+  "use": "bone health, deficiency",
+  "caution": "Space apart from thyroid medicine and some antibiotics.",
+  "max_mg_day": null,
+  "aliases": [
+   "shelcal",
+   "calbo d"
+  ]
+ },
+ "oral rehydration salts": {
+  "drug_class": "fluid replacement",
+  "use": "dehydration, diarrhoea",
+  "caution": "Mix with the water volume printed on the sachet.",
+  "max_mg_day": null,
+  "aliases": [
+   "ors",
+   "electral"
+  ]
+ },
+ "dextrose saline": {
+  "drug_class": "intravenous fluid",
+  "use": "fluid replacement, given by a health worker",
+  "caution": "Given by drip under medical supervision.",
+  "max_mg_day": null,
+  "aliases": [
+   "dns",
+   "5% dns"
+  ]
+ },
+ "clonazepam + escitalopram": {
+  "drug_class": "benzodiazepine + SSRI antidepressant",
+  "use": "anxiety and depression",
+  "caution": "Causes sleepiness and can be habit forming. Avoid alcohol. Do not stop suddenly.",
+  "max_mg_day": null,
+  "aliases": [
+   "petril plus"
+  ]
+ },
+ "alprazolam + propranolol": {
+  "drug_class": "benzodiazepine + beta-blocker",
+  "use": "anxiety",
+  "caution": "Causes sleepiness and can be habit forming. Tell the doctor about asthma. Do not stop suddenly.",
+  "max_mg_day": null,
+  "aliases": [
+   "ambulax"
+  ]
+ },
+ "flupentixol + melitracen": {
+  "drug_class": "antipsychotic + tricyclic antidepressant",
+  "use": "anxiety and low mood",
+  "caution": "Tell the doctor about heart disease. Do not stop without advice.",
+  "max_mg_day": null,
+  "aliases": [
+   "placida"
+  ]
+ }
+}

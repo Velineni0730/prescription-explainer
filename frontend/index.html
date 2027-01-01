@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prescription Explainer</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Prescription Explainer</h1><p>Read, check, explain and translate a prescription. Research prototype, not medical advice.</p><nav><a href="index.html">Single prescription</a><a href="batch.html">Batch testing</a><a href="methods.html">The three methods</a></nav></header>
+<main>
+<section class="card"><div class="row"><label id="codeWrap" hidden>Access code<input id="code" type="password" autocomplete="off"></label><span id="server" class="note">Connecting to server…</span></div>
+  <p class="note">Images and text go to the server and on to the model provider. Free API tiers may use them for training and human review: hide names, phone numbers and IDs first (the Batch page has a blackout tool).</p></section>
+
+<section class="card"><h2>1. Read the prescription</h2>
+  <div class="row"><input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+  <label class="check"><input type="checkbox" id="double" checked> Read twice and compare</label>
+  <button id="read">Read image</button><button id="demo" class="ghost">Try demo (uses no quota)</button></div>
+  <div class="two"><img id="preview" alt="" hidden>
+    <div><label>Transcription. <b>Compare it with the paper and fix mistakes before continuing.</b><textarea id="text" rows="12"></textarea></label><div id="diffs"></div></div></div>
+</section>
+
+<section class="card"><h2>2. Explain and translate</h2>
+  <div class="row"><label>Method<select id="mode"><option value="domain">Domain-specific LLM + safety checks (recommended)</option><option value="bilingual">Bilingual LLM</option><option value="standard">S-LLM (structured)</option></select></label>
+  <label>Language<select id="language"><option>English</option><option>Hindi</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Malayalam</option><option>Marathi</option><option>Urdu</option><option>Arabic</option><option>Spanish</option></select></label>
+  <label class="check"><input type="checkbox" id="confirmed"> I checked the transcription</label>
+  <button id="explain">Explain prescription</button><button id="compare" class="ghost">Compare all 3</button></div>
+</section>
+<p id="status" role="status"></p>
+<div id="output"></div>
+<section class="card" id="askBox" hidden><h2>Ask about this prescription</h2>
+  <div class="row"><input id="question" placeholder="e.g. Should this be taken before or after food?"><button id="ask">Ask</button></div><p id="answer"></p></section>
+
+<section class="card" id="compareBox" hidden><h2>3. Comparison</h2><div id="compareTable"></div><p class="note">For F1, recall and precision use the <a href="batch.html">Batch page</a>.</p></section>
+</main>
+<script src="config.js"></script><script src="common.js"></script><script src="app.js"></script>
+</body></html>

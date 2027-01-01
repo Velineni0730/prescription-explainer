@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch testing</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Batch testing</h1><p>Research prototype, not medical advice.</p><nav><a href="index.html">Single prescription</a><a href="batch.html">Batch testing</a><a href="methods.html">The three methods</a></nav></header><main>
+<section class="card"><div class="row"><label id="codeWrap" hidden>Access code<input id="code" type="password"></label><span id="server" class="note">Connecting…</span></div>
+<p class="note">Your cases are stored in <b>this browser on this device</b>, not on the server. Download a backup after every session.</p>
+<div class="row"><label>Add prescription images<input type="file" id="files" accept="image/*" multiple></label>
+<button class="ghost" id="backup">Download backup</button><label>Restore backup<input type="file" id="restore" accept="application/json"></label></div></section>
+<section class="card"><h2>Cases</h2><div id="list"></div></section>
+<section class="card" id="editor" hidden><h2 id="title"></h2>
+<p class="note"><b>1.</b> Drag on the picture to black out the name, phone, address and ID numbers. This cannot be undone.</p>
+<canvas id="canvas"></canvas>
+<div class="row"><label class="check"><input type="checkbox" id="hidden_ok"> All personal details are hidden</label>
+<label>Writing<select id="type"><option>printed</option><option>handwritten</option><option>mixed</option></select></label>
+<button id="read">Read image (OCR)</button></div>
+<p class="note"><b>2.</b> Correct the transcription against the paper.</p><textarea id="corrected" rows="10"></textarea>
+<p class="note"><b>3.</b> Type the correct answers from the paper. Do this yourself, before looking at any model output. Write exactly what is written; leave a box empty if nothing is written.</p>
+<div id="gold"></div><button class="ghost" id="addRow">Add medicine</button>
+<div class="row"><label class="check"><input type="checkbox" id="checked"> Checked and ready to score</label></div></section>
+<section class="card"><h2>Run and score</h2>
+<div class="row"><label>Text given to the three methods<select id="source"><option value="raw">Raw OCR text (tests the whole system)</option><option value="corrected">Corrected text (tests understanding only)</option></select></label>
+<button id="run">Run all ready cases</button><button class="ghost" id="score">Show scores</button><button class="ghost" id="csv">Download scores CSV</button></div>
+<div id="scores"></div></section>
+<p id="status" role="status"></p></main>
+<script src="config.js"></script><script src="common.js"></script><script src="batch.js"></script></body></html>

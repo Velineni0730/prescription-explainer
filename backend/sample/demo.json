@@ -1,0 +1,84 @@
+{
+ "transcript": "Dr. A. Example, MBBS\nPatient: Test Patient   Age: 34   Date: 12/12/2026\nC/o: fever, sore throat\nRx\n1. Tab Dolo 650   1-1-1   x 3 days   after food\n2. Cap Amoxicillin 500 mg   1-0-1   x 5 days\n3. Tab Pan 40   OD   x 5 days   before breakfast\n4. Tab Cetzine 10 mg   1 tab HS   x 3 days\n5. Tab Combiflam   1 tab SOS\nAdvice: warm fluids, review after 5 days",
+ "model_output": {
+  "patient": {
+   "name": "Test Patient",
+   "age": "34"
+  },
+  "doctor": "Dr. A. Example",
+  "date": "12/12/2026",
+  "diagnosis": "fever, sore throat",
+  "advice": [
+   "warm fluids",
+   "review after 5 days"
+  ],
+  "unreadable": [],
+  "medications": [
+   {
+    "name": "Tab Dolo 650",
+    "generic": "",
+    "form": "tablet",
+    "strength": "",
+    "dose_qty": "",
+    "frequency_raw": "1-1-1",
+    "duration_raw": "x 3 days",
+    "instructions_raw": "after food",
+    "purpose": "Fever and pain.",
+    "how_to_take": "Swallow with water after meals.",
+    "cautions": []
+   },
+   {
+    "name": "Cap Amoxicillin 500 mg",
+    "generic": "",
+    "form": "capsule",
+    "strength": "500 mg",
+    "dose_qty": "",
+    "frequency_raw": "1-0-1",
+    "duration_raw": "x 5 days",
+    "instructions_raw": "",
+    "purpose": "Bacterial throat infection.",
+    "how_to_take": "Morning and night. Finish all 5 days.",
+    "cautions": []
+   },
+   {
+    "name": "Tab Pan 40",
+    "generic": "",
+    "form": "tablet",
+    "strength": "",
+    "dose_qty": "",
+    "frequency_raw": "OD",
+    "duration_raw": "x 5 days",
+    "instructions_raw": "before breakfast",
+    "purpose": "Protects the stomach from acidity.",
+    "how_to_take": "Before breakfast.",
+    "cautions": []
+   },
+   {
+    "name": "Tab Cetzine 10 mg",
+    "generic": "",
+    "form": "tablet",
+    "strength": "10 mg",
+    "dose_qty": "1 tab",
+    "frequency_raw": "HS",
+    "duration_raw": "x 3 days",
+    "instructions_raw": "",
+    "purpose": "Runny nose or allergy symptoms.",
+    "how_to_take": "At bedtime.",
+    "cautions": []
+   },
+   {
+    "name": "Tab Combiflam",
+    "generic": "",
+    "form": "tablet",
+    "strength": "",
+    "dose_qty": "1 tab",
+    "frequency_raw": "SOS",
+    "duration_raw": "",
+    "instructions_raw": "",
+    "purpose": "Extra pain relief.",
+    "how_to_take": "Only when needed.",
+    "cautions": []
+   }
+  ]
+ }
+}
