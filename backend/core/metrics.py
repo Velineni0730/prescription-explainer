@@ -40,6 +40,46 @@ def score_case(pred, gold):
             "extra_meds": len(P) - len(pairs), "pred_meds": len(P), "missed_meds": len(free)}
 
 
+def differences(pred, gold):
+    """Every field that did not match: [medicine, field, your answer, model's answer]."""
+    P = [m for m in pred.get("medications", []) if isinstance(m, dict) and not m.get("withheld")]
+    G = [m for m in gold.get("medications", []) if isinstance(m, dict)]
+    keys = {"frequency": "frequency_raw", "duration": "duration_raw"}
+    out, free = [], list(range(len(G)))
+    ratio = lambda p, i: difflib.SequenceMatcher(None, _canon("name", p), _canon("name", G[i])).ratio()
+    for p in P:                                  # same pairing rule as score_case
+        best = max(free, default=None, key=lambda i: ratio(p, i))
+        if best is None or ratio(p, best) < 0.8:
+            out.append([p.get("name", ""), "whole medicine", "(not in your answers)", p.get("name", "")])
+            continue
+        free.remove(best)
+        for field in FIELDS:
+            if _canon(field, p) != _canon(field, G[best]):
+                k = keys.get(field, field)
+                out.append([G[best].get("name", ""), field, G[best].get(k) or "(empty)", p.get(k) or "(empty)"])
+    out += [[G[i].get("name", ""), "whole medicine", G[i].get("name", ""), "(missed)"] for i in free]
+    return out
+
+
+def pool(results):
+    """Merge the methods' answers into one unlabelled list to be ticked right or wrong."""
+    groups = []
+    for res in results:
+        for m in res.get("medications", []):
+            if not isinstance(m, dict) or m.get("withheld") or not _canon("name", m):
+                continue
+            g = next((g for g in groups if difflib.SequenceMatcher(None, g["key"], _canon("name", m)).ratio() >= 0.8), None)
+            if not g:
+                g = {"key": _canon("name", m), "fields": {f: {} for f in FIELDS}}
+                groups.append(g)
+            for f in FIELDS:
+                value = str(m.get({"frequency": "frequency_raw", "duration": "duration_raw"}.get(f, f), "") or "")
+                if value:
+                    g["fields"][f].setdefault(_canon(f, m), value)
+    # sorted by text, so the order says nothing about which method gave a value
+    return [{f: sorted(v.values(), key=str.lower) for f, v in g["fields"].items()} for g in sorted(groups, key=lambda g: g["key"])]
+
+
 def summarise(scores):
     s = collections.Counter()
     for x in scores:

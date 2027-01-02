@@ -36,6 +36,16 @@ Add images > black out personal details > read > correct the text > type the rig
 > run > show scores > download CSV. Cases live in your browser: **download a backup** after each session.
 Use one browser and one address (local or online); each keeps its own cases.
 
+## Synthetic test set (no typing)
+Batch page > Restore backup > `datasets/synthetic-50.json` > Work on "Synthetic set only" > Read all unread > Run > Show scores.
+50 invented prescriptions, half in a handwriting-style font, with exact answers. About 200 requests.
+It was written by the same developer as the app, is cleaner than real paper, and must be reported as synthetic.
+
+## Judging your own by ticking
+Open a case > "Judge by ticking". Values from all three methods are merged and shown without saying which method gave them.
+This is pooled judging: a value that all three missed counts only if you type it in, so recall can be overstated.
+Report ticked cases separately from cases whose answers were typed blind.
+
 ## Tests
 `cd backend && python -m unittest discover tests`
 

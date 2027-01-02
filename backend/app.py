@@ -60,23 +60,27 @@ def handle_api(path, body):
     if path == "/api/demo":
         demo = json.loads((ROOT / "sample" / "demo.json").read_text("utf-8"))
         return {"text": demo["transcript"], "result": pipeline.build(demo["model_output"], demo["transcript"], "domain")}
+    if path == "/api/pool":
+        return {"medicines": metrics.pool(body.get("results") or [])}
     if path == "/api/evaluate":
         return evaluate(body.get("cases") or [])
     raise KeyError(path)
 
 
 def evaluate(cases):
-    groups, errors = {}, []
+    groups, errors, wrong = {}, [], []
     for c in cases:
         gold = c.get("gold") or {}
         for mode, res in (c.get("results") or {}).items():
             score = metrics.score_case(res, gold)
-            for group in ("All", f"Type: {c.get('type', 'printed')}", f"Model: {c.get('model', '?')}"):
+            wrong += [[str(c.get("label", "")), mode, *d] for d in metrics.differences(res, gold)]
+            for group in ("All", f"Set: {c.get('set', 'mine')}", f"Type: {c.get('type', 'printed')}", f"Model: {c.get('model', '?')}"):
                 groups.setdefault(group, {}).setdefault(mode, []).append(score)
         if c.get("raw") and c.get("corrected"):
             errors.append(metrics.cer(c["raw"][:5000], c["corrected"][:5000]))
     return {"groups": {g: {m: metrics.summarise(s) for m, s in v.items()} for g, v in groups.items()},
-            "cer": sum(errors) / len(errors) if errors else None, "cer_cases": len(errors)}
+            "cer": sum(errors) / len(errors) if errors else None, "cer_cases": len(errors),
+            "unchanged": sum(1 for e in errors if e == 0), "differences": wrong}
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -6,15 +6,21 @@
 <p class="note">Your cases are stored in <b>this browser on this device</b>, not on the server. Download a backup after every session.</p>
 <div class="row"><label>Add prescription images<input type="file" id="files" accept="image/*" multiple></label>
 <button class="ghost" id="backup">Download backup</button><label>Restore backup<input type="file" id="restore" accept="application/json"></label></div></section>
-<section class="card"><h2>Cases</h2><div id="list"></div></section>
+<section class="card"><h2>Cases</h2>
+<div class="row"><label>Work on<select id="which"><option value="all">All cases</option><option value="synthetic">Synthetic set only</option><option value="mine">My own only</option></select></label>
+<button id="readAll">Read all unread</button></div>
+<p class="note">Synthetic set: load <b>datasets/synthetic-50.json</b> with "Restore backup", choose "Synthetic set only", then Read all unread, Run, Show scores. Answers are already built in.</p>
+<div id="list"></div></section>
 <section class="card" id="editor" hidden><h2 id="title"></h2>
 <p class="note"><b>1.</b> Drag on the picture to black out the name, phone, address and ID numbers. This cannot be undone.</p>
 <canvas id="canvas"></canvas>
 <div class="row"><label class="check"><input type="checkbox" id="hidden_ok"> All personal details are hidden</label>
-<label>Writing<select id="type"><option>printed</option><option>handwritten</option><option>mixed</option></select></label>
+<label>Writing<select id="type"><option>printed</option><option>handwritten</option><option>mixed</option><option>handwriting-font</option></select></label>
 <button id="read">Read image (OCR)</button></div>
 <p class="note"><b>2.</b> Correct the transcription against the paper.</p><textarea id="corrected" rows="10"></textarea>
 <p class="note"><b>3.</b> Type the correct answers from the paper. Do this yourself, before looking at any model output. Write exactly what is written; leave a box empty if nothing is written.</p>
+<div class="row"><button id="tick">Judge by ticking instead of typing</button></div>
+<div id="review"></div>
 <div id="gold"></div><button class="ghost" id="addRow">Add medicine</button>
 <div class="row"><label class="check"><input type="checkbox" id="checked"> Checked and ready to score</label></div></section>
 <section class="card"><h2>Run and score</h2>

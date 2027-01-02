@@ -70,6 +70,22 @@ class Metrics(unittest.TestCase):
         self.assertEqual((s["hallucinated_medicines"], s["exact_match"], s["recall"]), (0.5, 0, 1))
 
 
+class Differences(unittest.TestCase):
+    def test_lists_wrong_missed_and_extra(self):
+        gold = {"medications": [{"name": "Dolo", "frequency_raw": "BD"}, {"name": "Pan"}]}
+        pred = {"medications": [{"name": "Dolo", "frequency_raw": "TDS"}, {"name": "Warfarin"}]}
+        self.assertEqual([d[1:] for d in metrics.differences(pred, gold)],
+                         [["frequency", "BD", "TDS"], ["whole medicine", "(not in your answers)", "Warfarin"], ["whole medicine", "Pan", "(missed)"]])
+
+
+class Pooling(unittest.TestCase):
+    def test_merges_equal_values(self):
+        a = {"medications": [{"name": "Tab Dolo", "frequency_raw": "BD"}]}
+        b = {"medications": [{"name": "Dolo", "frequency_raw": "b.i.d"}, {"name": "Warfarin"}]}
+        out = metrics.pool([a, b])
+        self.assertEqual([len(out), out[0]["frequency"]], [2, ["BD"]])
+
+
 class Fallback(unittest.TestCase):
     def test_next_model_on_quota_and_pin_is_respected(self):
         def fake(settings, prompt, image=None):
